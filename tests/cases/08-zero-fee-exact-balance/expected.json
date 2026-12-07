@@ -1,0 +1,64 @@
+{
+  "accounts": [
+    {
+      "accountId": "Z-1",
+      "openingBalance": 1000,
+      "balance": 0,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "Z-2",
+      "openingBalance": 500,
+      "balance": 0,
+      "feesPaid": 0
+    }
+  ],
+  "fees": {
+    "collected": 0
+  },
+  "applied": [
+    {
+      "txId": "U-1",
+      "type": "purchase",
+      "amount": 1000,
+      "fee": 0
+    },
+    {
+      "txId": "U-3",
+      "type": "topup",
+      "amount": 1,
+      "fee": 0
+    },
+    {
+      "txId": "U-4",
+      "type": "purchase",
+      "amount": 1,
+      "fee": 0
+    },
+    {
+      "txId": "U-7",
+      "type": "purchase",
+      "amount": 500,
+      "fee": 0
+    }
+  ],
+  "rejected": [
+    {
+      "txId": "U-2",
+      "reason": "insufficient_funds"
+    },
+    {
+      "txId": "U-5",
+      "reason": "insufficient_funds"
+    },
+    {
+      "txId": "U-6",
+      "reason": "insufficient_funds"
+    }
+  ],
+  "totals": {
+    "topup": 1,
+    "purchase": 1501,
+    "refund": 0
+  }
+}

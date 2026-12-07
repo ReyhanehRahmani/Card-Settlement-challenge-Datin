@@ -1,0 +1,68 @@
+{
+  "feeBps": 99,
+  "feeRounding": 1,
+  "accounts": [
+    {
+      "accountId": "K",
+      "openingBalance": 100000
+    }
+  ],
+  "txs": [
+    {
+      "txId": "K-8",
+      "type": "purchase",
+      "accountId": "K",
+      "amount": 10101,
+      "at": "2026-05-02T10:07:00+03:30"
+    },
+    {
+      "txId": "K-7",
+      "type": "purchase",
+      "accountId": "K",
+      "amount": 10051,
+      "at": "2026-05-02T10:06:00+03:30"
+    },
+    {
+      "txId": "K-6",
+      "type": "purchase",
+      "accountId": "K",
+      "amount": 10050,
+      "at": "2026-05-02T10:05:00+03:30"
+    },
+    {
+      "txId": "K-5",
+      "type": "purchase",
+      "accountId": "K",
+      "amount": 10049,
+      "at": "2026-05-02T10:04:00+03:30"
+    },
+    {
+      "txId": "K-4",
+      "type": "purchase",
+      "accountId": "K",
+      "amount": 5050,
+      "at": "2026-05-02T10:03:00+03:30"
+    },
+    {
+      "txId": "K-3",
+      "type": "purchase",
+      "accountId": "K",
+      "amount": 51,
+      "at": "2026-05-02T10:02:00+03:30"
+    },
+    {
+      "txId": "K-2",
+      "type": "purchase",
+      "accountId": "K",
+      "amount": 50,
+      "at": "2026-05-02T10:01:00+03:30"
+    },
+    {
+      "txId": "K-1",
+      "type": "purchase",
+      "accountId": "K",
+      "amount": 1,
+      "at": "2026-05-02T10:00:00+03:30"
+    }
+  ]
+}

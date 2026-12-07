@@ -1,0 +1,60 @@
+{
+  "accounts": [
+    {
+      "accountId": "B-1",
+      "openingBalance": 152300,
+      "balance": 0,
+      "feesPaid": 2300
+    },
+    {
+      "accountId": "B-2",
+      "openingBalance": 152299,
+      "balance": 152299,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "B-3",
+      "openingBalance": 100000,
+      "balance": 0,
+      "feesPaid": 1500
+    }
+  ],
+  "fees": {
+    "collected": 3800
+  },
+  "applied": [
+    {
+      "txId": "X-1",
+      "type": "purchase",
+      "amount": 150000,
+      "fee": 2300
+    },
+    {
+      "txId": "X-4",
+      "type": "purchase",
+      "amount": 98000,
+      "fee": 1500
+    },
+    {
+      "txId": "X-5",
+      "type": "purchase",
+      "amount": 500,
+      "fee": 0
+    }
+  ],
+  "rejected": [
+    {
+      "txId": "X-2",
+      "reason": "insufficient_funds"
+    },
+    {
+      "txId": "X-3",
+      "reason": "insufficient_funds"
+    }
+  ],
+  "totals": {
+    "topup": 0,
+    "purchase": 248500,
+    "refund": 0
+  }
+}

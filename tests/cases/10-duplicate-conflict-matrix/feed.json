@@ -1,0 +1,118 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "A-1",
+      "openingBalance": 1000000
+    },
+    {
+      "accountId": "A-2",
+      "openingBalance": 0
+    }
+  ],
+  "txs": [
+    {
+      "txId": "R-1",
+      "type": "refund",
+      "accountId": "A-1",
+      "amount": 40000,
+      "at": "2026-05-06T10:09:00+03:30",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "P-1",
+      "type": "topup",
+      "accountId": "A-1",
+      "amount": 100000,
+      "at": "2026-05-06T10:03:00+03:30"
+    },
+    {
+      "txId": "R-2",
+      "type": "refund",
+      "accountId": "A-1",
+      "amount": 10000,
+      "at": "2026-05-06T10:12:00+03:30",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "A-1",
+      "amount": 100000,
+      "at": "2026-05-06T10:00:00+03:30"
+    },
+    {
+      "txId": "K-1",
+      "type": "topup",
+      "accountId": "A-1",
+      "amount": 5001,
+      "at": "2026-05-06T10:06:00+03:30"
+    },
+    {
+      "txId": "R-2",
+      "type": "refund",
+      "accountId": "A-1",
+      "amount": 10000,
+      "at": "2026-05-06T10:13:00+03:30"
+    },
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "A-1",
+      "amount": 100000,
+      "at": "2026-05-06T06:31:00Z"
+    },
+    {
+      "txId": "R-1",
+      "type": "refund",
+      "accountId": "A-1",
+      "amount": 40000,
+      "at": "2026-05-06T10:10:00+03:30",
+      "originalTxId": "P-2"
+    },
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "A-2",
+      "amount": 100000,
+      "at": "2026-05-06T10:04:00+03:30"
+    },
+    {
+      "txId": "K-1",
+      "type": "topup",
+      "accountId": "A-1",
+      "amount": 5000,
+      "at": "2026-05-06T10:07:00+03:30"
+    },
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "A-1",
+      "amount": 100001,
+      "at": "2026-05-06T10:02:00+03:30"
+    },
+    {
+      "txId": "R-2",
+      "type": "refund",
+      "accountId": "A-1",
+      "amount": 10000,
+      "at": "2026-05-06T10:11:00+03:30"
+    },
+    {
+      "txId": "K-1",
+      "type": "topup",
+      "accountId": "A-1",
+      "amount": 5000,
+      "at": "2026-05-06T10:05:00+03:30"
+    },
+    {
+      "txId": "R-1",
+      "type": "refund",
+      "accountId": "A-1",
+      "amount": 40000,
+      "at": "2026-05-06T10:08:00+03:30",
+      "originalTxId": "P-1"
+    }
+  ]
+}

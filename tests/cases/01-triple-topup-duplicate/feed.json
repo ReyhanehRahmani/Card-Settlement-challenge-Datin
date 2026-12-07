@@ -1,0 +1,44 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "A-1",
+      "openingBalance": 0
+    },
+    {
+      "accountId": "B-1",
+      "openingBalance": 1000
+    }
+  ],
+  "txs": [
+    {
+      "txId": "T-1",
+      "type": "topup",
+      "accountId": "A-1",
+      "amount": 500000,
+      "at": "2026-03-01T09:10:00+03:30"
+    },
+    {
+      "txId": "T-1",
+      "type": "topup",
+      "accountId": "A-1",
+      "amount": 500000,
+      "at": "2026-03-01T09:00:00+03:30"
+    },
+    {
+      "txId": "T-2",
+      "type": "purchase",
+      "accountId": "A-1",
+      "amount": 100000,
+      "at": "2026-03-01T10:00:00+03:30"
+    },
+    {
+      "txId": "T-1",
+      "type": "topup",
+      "accountId": "A-1",
+      "amount": 500000,
+      "at": "2026-03-01T09:05:00+03:30"
+    }
+  ]
+}

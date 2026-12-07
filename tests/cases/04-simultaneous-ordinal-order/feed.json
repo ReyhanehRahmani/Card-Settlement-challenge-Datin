@@ -1,0 +1,62 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "Zeta",
+      "openingBalance": 0
+    },
+    {
+      "accountId": "alpha",
+      "openingBalance": 0
+    },
+    {
+      "accountId": "Beta",
+      "openingBalance": 0
+    }
+  ],
+  "txs": [
+    {
+      "txId": "A_1",
+      "type": "purchase",
+      "accountId": "Beta",
+      "amount": 100000,
+      "at": "2026-04-04T09:00:00+03:30"
+    },
+    {
+      "txId": "a-1",
+      "type": "topup",
+      "accountId": "alpha",
+      "amount": 200000,
+      "at": "2026-04-03T05:30:00Z"
+    },
+    {
+      "txId": "E-9",
+      "type": "topup",
+      "accountId": "Zeta",
+      "amount": 200000,
+      "at": "2026-04-02T05:30:00Z"
+    },
+    {
+      "txId": "AB-1",
+      "type": "topup",
+      "accountId": "Beta",
+      "amount": 200000,
+      "at": "2026-04-04T05:30:00Z"
+    },
+    {
+      "txId": "B-1",
+      "type": "purchase",
+      "accountId": "alpha",
+      "amount": 100000,
+      "at": "2026-04-03T00:30:00-05:00"
+    },
+    {
+      "txId": "E-10",
+      "type": "purchase",
+      "accountId": "Zeta",
+      "amount": 100000,
+      "at": "2026-04-02T09:00:00+03:30"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "accounts": [
+    {
+      "accountId": "Beta",
+      "openingBalance": 0,
+      "balance": 98500,
+      "feesPaid": 1500
+    },
+    {
+      "accountId": "Zeta",
+      "openingBalance": 0,
+      "balance": 200000,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "alpha",
+      "openingBalance": 0,
+      "balance": 200000,
+      "feesPaid": 0
+    }
+  ],
+  "fees": {
+    "collected": 1500
+  },
+  "applied": [
+    {
+      "txId": "E-9",
+      "type": "topup",
+      "amount": 200000,
+      "fee": 0
+    },
+    {
+      "txId": "a-1",
+      "type": "topup",
+      "amount": 200000,
+      "fee": 0
+    },
+    {
+      "txId": "AB-1",
+      "type": "topup",
+      "amount": 200000,
+      "fee": 0
+    },
+    {
+      "txId": "A_1",
+      "type": "purchase",
+      "amount": 100000,
+      "fee": 1500
+    }
+  ],
+  "rejected": [
+    {
+      "txId": "E-10",
+      "reason": "insufficient_funds"
+    },
+    {
+      "txId": "B-1",
+      "reason": "insufficient_funds"
+    }
+  ],
+  "totals": {
+    "topup": 600000,
+    "purchase": 100000,
+    "refund": 0
+  }
+}

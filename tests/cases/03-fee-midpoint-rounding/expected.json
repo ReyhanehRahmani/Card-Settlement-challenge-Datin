@@ -1,0 +1,57 @@
+{
+  "accounts": [
+    {
+      "accountId": "W-1",
+      "openingBalance": 10000000,
+      "balance": 7897890,
+      "feesPaid": 31100
+    }
+  ],
+  "fees": {
+    "collected": 31100
+  },
+  "applied": [
+    {
+      "txId": "M-1",
+      "type": "purchase",
+      "amount": 150000,
+      "fee": 2300
+    },
+    {
+      "txId": "M-2",
+      "type": "purchase",
+      "amount": 149999,
+      "fee": 2200
+    },
+    {
+      "txId": "M-3",
+      "type": "purchase",
+      "amount": 150001,
+      "fee": 2300
+    },
+    {
+      "txId": "M-4",
+      "type": "purchase",
+      "amount": 1236000,
+      "fee": 18500
+    },
+    {
+      "txId": "M-5",
+      "type": "purchase",
+      "amount": 385000,
+      "fee": 5800
+    },
+    {
+      "txId": "M-6",
+      "type": "purchase",
+      "amount": 10,
+      "fee": 0
+    }
+  ],
+  "rejected": [],
+  "totals": {
+    "topup": 0,
+    "purchase": 2071010,
+    "refund": 0
+  }
+}

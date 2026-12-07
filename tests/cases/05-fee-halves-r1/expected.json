@@ -1,0 +1,63 @@
+{
+  "accounts": [
+    {
+      "accountId": "H",
+      "openingBalance": 1000,
+      "balance": 849,
+      "feesPaid": 16
+    }
+  ],
+  "fees": {
+    "collected": 16
+  },
+  "applied": [
+    {
+      "txId": "H-1",
+      "type": "purchase",
+      "amount": 25,
+      "fee": 3
+    },
+    {
+      "txId": "H-2",
+      "type": "purchase",
+      "amount": 45,
+      "fee": 5
+    },
+    {
+      "txId": "H-3",
+      "type": "purchase",
+      "amount": 35,
+      "fee": 4
+    },
+    {
+      "txId": "H-4",
+      "type": "purchase",
+      "amount": 15,
+      "fee": 2
+    },
+    {
+      "txId": "H-5",
+      "type": "purchase",
+      "amount": 5,
+      "fee": 1
+    },
+    {
+      "txId": "H-6",
+      "type": "purchase",
+      "amount": 4,
+      "fee": 0
+    },
+    {
+      "txId": "H-7",
+      "type": "purchase",
+      "amount": 6,
+      "fee": 1
+    }
+  ],
+  "rejected": [],
+  "totals": {
+    "topup": 0,
+    "purchase": 135,
+    "refund": 0
+  }
+}

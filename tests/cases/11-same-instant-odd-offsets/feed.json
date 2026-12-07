@@ -1,0 +1,65 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "Q-2",
+      "openingBalance": 777
+    },
+    {
+      "accountId": "Q-1",
+      "openingBalance": 0
+    }
+  ],
+  "txs": [
+    {
+      "txId": "u5",
+      "type": "purchase",
+      "accountId": "Q-1",
+      "amount": 20000,
+      "at": "2026-12-31T16:59:59-12:00"
+    },
+    {
+      "txId": "u2",
+      "type": "purchase",
+      "accountId": "Q-1",
+      "amount": 10000,
+      "at": "2027-01-01T10:44:59+05:45"
+    },
+    {
+      "txId": "u6",
+      "type": "topup",
+      "accountId": "Q-1",
+      "amount": 1000,
+      "at": "2027-01-01T05:00:00Z"
+    },
+    {
+      "txId": "u0",
+      "type": "purchase",
+      "accountId": "Q-1",
+      "amount": 50000,
+      "at": "2026-12-31T23:59:59-05:00"
+    },
+    {
+      "txId": "u3",
+      "type": "purchase",
+      "accountId": "Q-1",
+      "amount": 1,
+      "at": "2027-01-01T04:59:58Z"
+    },
+    {
+      "txId": "u4",
+      "type": "topup",
+      "accountId": "Q-1",
+      "amount": 5000,
+      "at": "2027-01-01T18:59:59+14:00"
+    },
+    {
+      "txId": "u1",
+      "type": "topup",
+      "accountId": "Q-1",
+      "amount": 100000,
+      "at": "2027-01-01T04:59:59Z"
+    }
+  ]
+}

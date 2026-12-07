@@ -1,0 +1,55 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "B-1",
+      "openingBalance": 152300
+    },
+    {
+      "accountId": "B-2",
+      "openingBalance": 152299
+    },
+    {
+      "accountId": "B-3",
+      "openingBalance": 100000
+    }
+  ],
+  "txs": [
+    {
+      "txId": "X-1",
+      "type": "purchase",
+      "accountId": "B-1",
+      "amount": 150000,
+      "at": "2026-05-05T10:00:00+03:30"
+    },
+    {
+      "txId": "X-2",
+      "type": "purchase",
+      "accountId": "B-2",
+      "amount": 150000,
+      "at": "2026-05-05T10:01:00+03:30"
+    },
+    {
+      "txId": "X-3",
+      "type": "purchase",
+      "accountId": "B-3",
+      "amount": 99000,
+      "at": "2026-05-05T10:02:00+03:30"
+    },
+    {
+      "txId": "X-4",
+      "type": "purchase",
+      "accountId": "B-3",
+      "amount": 98000,
+      "at": "2026-05-05T10:03:00+03:30"
+    },
+    {
+      "txId": "X-5",
+      "type": "purchase",
+      "accountId": "B-3",
+      "amount": 500,
+      "at": "2026-05-05T10:04:00+03:30"
+    }
+  ]
+}

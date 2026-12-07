@@ -1,0 +1,65 @@
+{
+  "feeBps": 0,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "Z-1",
+      "openingBalance": 1000
+    },
+    {
+      "accountId": "Z-2",
+      "openingBalance": 500
+    }
+  ],
+  "txs": [
+    {
+      "txId": "U-1",
+      "type": "purchase",
+      "accountId": "Z-1",
+      "amount": 1000,
+      "at": "2026-05-04T10:00:00+03:30"
+    },
+    {
+      "txId": "U-2",
+      "type": "purchase",
+      "accountId": "Z-1",
+      "amount": 1,
+      "at": "2026-05-04T10:01:00+03:30"
+    },
+    {
+      "txId": "U-3",
+      "type": "topup",
+      "accountId": "Z-1",
+      "amount": 1,
+      "at": "2026-05-04T10:02:00+03:30"
+    },
+    {
+      "txId": "U-4",
+      "type": "purchase",
+      "accountId": "Z-1",
+      "amount": 1,
+      "at": "2026-05-04T10:03:00+03:30"
+    },
+    {
+      "txId": "U-5",
+      "type": "purchase",
+      "accountId": "Z-1",
+      "amount": 1,
+      "at": "2026-05-04T10:04:00+03:30"
+    },
+    {
+      "txId": "U-6",
+      "type": "purchase",
+      "accountId": "Z-2",
+      "amount": 501,
+      "at": "2026-05-04T10:05:00+03:30"
+    },
+    {
+      "txId": "U-7",
+      "type": "purchase",
+      "accountId": "Z-2",
+      "amount": 500,
+      "at": "2026-05-04T10:06:00+03:30"
+    }
+  ]
+}

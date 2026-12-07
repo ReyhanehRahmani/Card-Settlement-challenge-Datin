@@ -1,0 +1,132 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "C-2",
+      "openingBalance": 100
+    },
+    {
+      "accountId": "C-1",
+      "openingBalance": 0
+    }
+  ],
+  "txs": [
+    {
+      "txId": "F-4",
+      "type": "refund",
+      "accountId": "C-1",
+      "amount": 10,
+      "at": "2026-06-01T12:03:00+03:30",
+      "originalTxId": "P-3"
+    },
+    {
+      "txId": "P-2",
+      "type": "purchase",
+      "accountId": "C-1",
+      "amount": 100000,
+      "at": "2026-06-01T07:30:00Z"
+    },
+    {
+      "txId": "Q-1",
+      "type": "topup",
+      "accountId": "C-1",
+      "amount": 0,
+      "at": "2026-06-01T10:03:00+03:30"
+    },
+    {
+      "txId": "N-1",
+      "type": "purchase",
+      "accountId": "C-1",
+      "amount": -50,
+      "at": "2026-06-01T10:07:00+03:30"
+    },
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "C-1",
+      "amount": 100000,
+      "at": "2026-06-01T10:00:00+03:30"
+    },
+    {
+      "txId": "F-3",
+      "type": "refund",
+      "accountId": "C-1",
+      "amount": 1000,
+      "at": "2026-06-01T12:01:00+03:30",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "G-1",
+      "type": "purchase",
+      "accountId": "NOACC",
+      "amount": 100,
+      "at": "2026-06-01T10:05:00+03:30"
+    },
+    {
+      "txId": "F-1",
+      "type": "refund",
+      "accountId": "C-1",
+      "amount": 50000,
+      "at": "2026-06-01T11:00:00+03:30",
+      "originalTxId": "P-2"
+    },
+    {
+      "txId": "S-1",
+      "type": "topup",
+      "accountId": "C-1",
+      "amount": 500000,
+      "at": "2026-06-01T10:01:00+03:30"
+    },
+    {
+      "txId": "F-5",
+      "type": "refund",
+      "accountId": "C-1",
+      "amount": 10,
+      "at": "2026-06-01T12:04:00+03:30"
+    },
+    {
+      "txId": "U-1",
+      "type": "topup",
+      "accountId": "NOACC",
+      "amount": -5,
+      "at": "2026-06-01T10:08:00+03:30"
+    },
+    {
+      "txId": "Q-1",
+      "type": "topup",
+      "accountId": "C-1",
+      "amount": 0,
+      "at": "2026-06-01T10:04:00+03:30"
+    },
+    {
+      "txId": "F-2",
+      "type": "refund",
+      "accountId": "C-1",
+      "amount": 1000,
+      "at": "2026-06-01T12:00:00+03:30",
+      "originalTxId": "S-1"
+    },
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "C-1",
+      "amount": 100000,
+      "at": "2026-06-01T10:02:00+03:30"
+    },
+    {
+      "txId": "P-3",
+      "type": "purchase",
+      "accountId": "C-2",
+      "amount": 50,
+      "at": "2026-06-01T12:02:00+03:30"
+    },
+    {
+      "txId": "G-1",
+      "type": "purchase",
+      "accountId": "NOACC",
+      "amount": 100,
+      "at": "2026-06-01T10:06:00+03:30"
+    }
+  ]
+}
