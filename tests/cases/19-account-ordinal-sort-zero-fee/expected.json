@@ -1,0 +1,96 @@
+{
+  "accounts": [
+    {
+      "accountId": "9a",
+      "openingBalance": 11,
+      "balance": 11,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "A-1",
+      "openingBalance": 200000,
+      "balance": 47700,
+      "feesPaid": 2300
+    },
+    {
+      "accountId": "B-1",
+      "openingBalance": 7,
+      "balance": 7,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "E-10",
+      "openingBalance": 6,
+      "balance": 6,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "E-9",
+      "openingBalance": 5,
+      "balance": 5,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "Z9",
+      "openingBalance": 9,
+      "balance": 9,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "_z",
+      "openingBalance": 8,
+      "balance": 8,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "a-1",
+      "openingBalance": 0,
+      "balance": 0,
+      "feesPaid": 0
+    },
+    {
+      "accountId": "a1",
+      "openingBalance": 10,
+      "balance": 10,
+      "feesPaid": 0
+    }
+  ],
+  "fees": {
+    "collected": 2300
+  },
+  "applied": [
+    {
+      "txId": "T-1",
+      "type": "topup",
+      "amount": 1000,
+      "fee": 0
+    },
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "amount": 1000,
+      "fee": 0
+    },
+    {
+      "txId": "P-2",
+      "type": "purchase",
+      "amount": 150000,
+      "fee": 2300
+    }
+  ],
+  "rejected": [
+    {
+      "txId": "T-2",
+      "reason": "unknown_account"
+    },
+    {
+      "txId": "T-3",
+      "reason": "unknown_account"
+    }
+  ],
+  "totals": {
+    "topup": 1000,
+    "purchase": 151000,
+    "refund": 0
+  }
+}

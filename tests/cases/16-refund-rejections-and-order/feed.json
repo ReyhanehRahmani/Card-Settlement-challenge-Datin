@@ -1,0 +1,78 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "K-1",
+      "openingBalance": 1000000
+    },
+    {
+      "accountId": "K-2",
+      "openingBalance": 0
+    }
+  ],
+  "txs": [
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "K-1",
+      "amount": 500000,
+      "at": "2026-05-01T10:00:00Z"
+    },
+    {
+      "txId": "F-5",
+      "type": "refund",
+      "accountId": "K-1",
+      "amount": 100,
+      "at": "2026-05-06T10:00:00Z"
+    },
+    {
+      "txId": "F-7",
+      "type": "refund",
+      "accountId": "K-2",
+      "amount": 100,
+      "at": "2026-05-08T10:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "F-2",
+      "type": "refund",
+      "accountId": "K-1",
+      "amount": 500000,
+      "at": "2026-05-03T10:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "F-1",
+      "type": "refund",
+      "accountId": "K-1",
+      "amount": 600000,
+      "at": "2026-05-02T10:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "F-6",
+      "type": "refund",
+      "accountId": "k-1",
+      "amount": 100,
+      "at": "2026-05-07T10:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "F-4",
+      "type": "refund",
+      "accountId": "K-1",
+      "amount": 0,
+      "at": "2026-05-05T10:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "F-3",
+      "type": "refund",
+      "accountId": "K-1",
+      "amount": 1,
+      "at": "2026-05-04T10:00:00Z",
+      "originalTxId": "P-1"
+    }
+  ]
+}

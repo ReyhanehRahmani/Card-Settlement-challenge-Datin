@@ -1,0 +1,83 @@
+{
+  "feeBps": 0,
+  "feeRounding": 1,
+  "refundWindowDays": 1,
+  "accounts": [
+    {
+      "accountId": "W-1",
+      "openingBalance": 0
+    }
+  ],
+  "txs": [
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "W-1",
+      "amount": 100000,
+      "at": "2026-03-10T23:30:00+03:30"
+    },
+    {
+      "txId": "T-1",
+      "type": "topup",
+      "accountId": "W-1",
+      "amount": 1000000,
+      "at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "txId": "R-1",
+      "type": "refund",
+      "accountId": "W-1",
+      "amount": 30000,
+      "at": "2026-03-11T20:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "R-6",
+      "type": "refund",
+      "accountId": "W-1",
+      "amount": 1,
+      "at": "2026-03-11T20:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "R-1",
+      "type": "refund",
+      "accountId": "W-1",
+      "amount": 30000,
+      "at": "2026-03-30T00:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "R-3",
+      "type": "refund",
+      "accountId": "W-1",
+      "amount": 1000,
+      "at": "2026-03-11T20:00:01Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "R-5",
+      "type": "refund",
+      "accountId": "W-1",
+      "amount": 40000,
+      "at": "2026-03-11T08:00:00-12:00",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "R-4",
+      "type": "refund",
+      "accountId": "W-1",
+      "amount": 50000,
+      "at": "2026-03-12T00:00:00Z",
+      "originalTxId": "P-1"
+    },
+    {
+      "txId": "R-2",
+      "type": "refund",
+      "accountId": "W-1",
+      "amount": 30000,
+      "at": "2026-03-11T23:30:00+03:30",
+      "originalTxId": "P-1"
+    }
+  ]
+}
