@@ -170,3 +170,27 @@ def settle(feed):
             accept(tx, 0)
 
     return Settlement(balances, opening, fees_paid, applied, rejected, totals)
+
+
+def build_result(res):
+    """Assemble the five-key result.json object from a Settlement.
+
+    Everything here is int / str / list / dict only. Accounts are sorted by
+    accountId with plain code-point comparison (same rule as txId).
+    """
+    accounts = [
+        {"accountId": aid,
+         "openingBalance": res.opening[aid],
+         "balance": res.balances[aid],
+         "feesPaid": res.fees_paid[aid]}
+        for aid in sorted(res.opening)
+    ]
+    return {
+        "accounts": accounts,
+        "fees": {"collected": sum(a["feesPaid"] for a in accounts)},
+        "applied": res.applied,
+        "rejected": res.rejected,
+        "totals": {"topup": res.totals["topup"],
+                   "purchase": res.totals["purchase"],
+                   "refund": res.totals["refund"]},
+    }

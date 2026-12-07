@@ -5,20 +5,27 @@ Usage: python3 src/main.py FEED_JSON OUTDIR
 
 Step 1: parse arguments and read the feed.
 Step 2-4: order the rows, detect duplicate/conflict and apply the rules.
-The rest of the engine, result.json and index.html come in the next steps.
+Step 5: write outdir/result.json. index.html comes later.
 """
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from settlement import settle  # noqa: E402
+from settlement import settle, build_result  # noqa: E402
 
 
 def load_feed(path):
     """Read the feed file as UTF-8 (BOM tolerated) and return the parsed JSON."""
     with open(path, "rb") as f:
         return json.loads(f.read().decode("utf-8-sig"))
+
+
+def write_json(path, obj):
+    """UTF-8 JSON, no BOM, ints stay ints (json.dump never adds a '.0' to an int)."""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 
 def main(argv):
@@ -33,9 +40,10 @@ def main(argv):
         % (len(feed.get("accounts", [])), len(feed.get("txs", [])),
            feed.get("feeBps"), feed.get("feeRounding"), feed.get("refundWindowDays"))
     )
-    res = settle(feed)
+    result = build_result(settle(feed))
+    write_json(os.path.join(outdir, "result.json"), result)
     sys.stderr.write("settled: %d applied, %d rejected, fees=%d\n"
-                     % (len(res.applied), len(res.rejected), sum(res.fees_paid.values())))
+                     % (len(result["applied"]), len(result["rejected"]), result["fees"]["collected"]))
     return 0
 
 
