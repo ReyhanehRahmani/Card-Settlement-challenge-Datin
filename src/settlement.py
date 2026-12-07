@@ -86,3 +86,87 @@ def compute_fee(amount, fee_bps, fee_rounding):
         return 0
     r = fee_rounding
     return ((2 * amount * fee_bps + 10000 * r) // (20000 * r)) * r
+
+
+class Settlement(object):
+    """Plain holder for the outcome of one run (step 5 turns it into result.json)."""
+
+    def __init__(self, balances, opening, fees_paid, applied, rejected, totals):
+        self.balances = balances      # accountId -> final balance
+        self.opening = opening        # accountId -> opening balance
+        self.fees_paid = fees_paid    # accountId -> total fees paid
+        self.applied = applied        # [{txId, type, amount, fee}] in processing order
+        self.rejected = rejected      # [{txId, reason}] in processing order
+        self.totals = totals          # {topup, purchase, refund}
+
+
+def settle(feed):
+    """Apply the rules of section 4, in order, to every row of the feed.
+
+    Check order for each row (the first failing check is the only reason):
+      duplicate/conflict -> unknown_account -> invalid_amount ->
+      purchase: insufficient_funds
+      refund:   unknown_original -> [out_of_window, phase 2] -> refund_exceeds
+    A rejected row changes no balance, fee or total.
+    """
+    fee_bps = feed["feeBps"]
+    fee_rounding = feed["feeRounding"]
+
+    opening = {a["accountId"]: a["openingBalance"] for a in feed["accounts"]}
+    balances = dict(opening)
+    fees_paid = {k: 0 for k in opening}
+    applied, rejected = [], []
+    totals = {"topup": 0, "purchase": 0, "refund": 0}
+    # applied purchases only: txId -> {"account", "amount", "refunded", "at"}
+    purchases = {}
+
+    def reject(tx, reason):
+        rejected.append({"txId": tx["txId"], "reason": reason})
+
+    def accept(tx, fee):
+        applied.append({"txId": tx["txId"], "type": tx["type"],
+                        "amount": tx["amount"], "fee": fee})
+        totals[tx["type"]] += tx["amount"]
+
+    for instant, tx, verdict in classify_versions(sort_txs(feed["txs"])):
+        if verdict is not None:                      # duplicate / conflict
+            reject(tx, verdict)
+            continue
+        acct, amount, kind = tx["accountId"], tx["amount"], tx["type"]
+        if acct not in balances:
+            reject(tx, "unknown_account")
+            continue
+        if amount <= 0:
+            reject(tx, "invalid_amount")
+            continue
+
+        if kind == "topup":
+            balances[acct] += amount
+            accept(tx, 0)
+
+        elif kind == "purchase":
+            fee = compute_fee(amount, fee_bps, fee_rounding)
+            if balances[acct] < amount + fee:        # exactly equal is enough
+                reject(tx, "insufficient_funds")
+                continue
+            balances[acct] -= amount + fee
+            fees_paid[acct] += fee
+            purchases[tx["txId"]] = {"account": acct, "amount": amount,
+                                     "refunded": 0, "at": instant}
+            accept(tx, fee)
+
+        else:  # refund
+            orig = purchases.get(tx.get("originalTxId"))
+            # only an applied purchase of the same account, earlier in processing order
+            if orig is None or orig["account"] != acct:
+                reject(tx, "unknown_original")
+                continue
+            # PHASE 2 (refundWindowDays) goes here: out_of_window, before refund_exceeds
+            if amount > orig["amount"] - orig["refunded"]:
+                reject(tx, "refund_exceeds")         # the whole refund is rejected
+                continue
+            orig["refunded"] += amount               # only applied refunds count
+            balances[acct] += amount                 # the purchase fee is never returned
+            accept(tx, 0)
+
+    return Settlement(balances, opening, fees_paid, applied, rejected, totals)

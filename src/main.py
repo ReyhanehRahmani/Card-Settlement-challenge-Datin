@@ -4,7 +4,7 @@
 Usage: python3 src/main.py FEED_JSON OUTDIR
 
 Step 1: parse arguments and read the feed.
-Step 2: order the rows and tag duplicate/conflict versions.
+Step 2-4: order the rows, detect duplicate/conflict and apply the rules.
 The rest of the engine, result.json and index.html come in the next steps.
 """
 import json
@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from settlement import sort_txs, classify_versions  # noqa: E402
+from settlement import settle  # noqa: E402
 
 
 def load_feed(path):
@@ -33,9 +33,9 @@ def main(argv):
         % (len(feed.get("accounts", [])), len(feed.get("txs", [])),
            feed.get("feeBps"), feed.get("feeRounding"), feed.get("refundWindowDays"))
     )
-    tagged = classify_versions(sort_txs(feed.get("txs", [])))
-    for _, tx, verdict in tagged:
-        sys.stderr.write("  %s %s\n" % (tx["txId"], verdict or "original"))
+    res = settle(feed)
+    sys.stderr.write("settled: %d applied, %d rejected, fees=%d\n"
+                     % (len(res.applied), len(res.rejected), sum(res.fees_paid.values())))
     return 0
 
 
