@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from settlement import settle, build_result  # noqa: E402
+from render_html import render_html  # noqa: E402
 
 
 def load_feed(path):
@@ -26,6 +27,11 @@ def write_json(path, obj):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+
+def write_text(path, text):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 def main(argv):
@@ -42,6 +48,7 @@ def main(argv):
     )
     result = build_result(settle(feed))
     write_json(os.path.join(outdir, "result.json"), result)
+    write_text(os.path.join(outdir, "index.html"), render_html(result))
     sys.stderr.write("settled: %d applied, %d rejected, fees=%d\n"
                      % (len(result["applied"]), len(result["rejected"]), result["fees"]["collected"]))
     return 0
