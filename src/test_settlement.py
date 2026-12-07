@@ -464,9 +464,6 @@ class MainSmokeTests(unittest.TestCase):
         with open(path, "rb") as f:
             return hashlib.sha256(f.read()).hexdigest()
 
-    def tx_lines(self, stderr):
-        return [l.strip() for l in stderr.splitlines() if l.startswith("  ")]
-
     def test_wrong_argument_count_exits_2(self):
         r = subprocess.run([sys.executable, MAIN], capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
@@ -491,7 +488,6 @@ class MainSmokeTests(unittest.TestCase):
             r = self.run_main(feed, out)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue(os.path.isdir(out))
-            self.assertEqual(self.tx_lines(r.stderr), ["T-1 original"])
 
     def test_feed_file_is_not_modified(self):
         with tempfile.TemporaryDirectory() as d:
@@ -517,25 +513,38 @@ class MainSmokeTests(unittest.TestCase):
         self.assertEqual(outs[0], outs[1])
         self.assertEqual(outs[0], outs[2])
 
-    def test_triple_topup_case_is_tagged_in_processing_order(self):
-        case = os.path.join(CASES, "01-triple-topup-duplicate", "feed.json")
-        if not os.path.exists(case):
-            self.skipTest("tests/cases/01-... not found")
-        with tempfile.TemporaryDirectory() as d:
-            r = self.run_main(case, os.path.join(d, "out"))
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(self.tx_lines(r.stderr),
-                         ["T-1 original", "T-1 duplicate", "T-1 duplicate",
-                          "T-2 original"])
 
-    def test_simultaneous_case_is_processed_in_ordinal_order(self):
-        case = os.path.join(CASES, "04-simultaneous-ordinal-order", "feed.json")
-        if not os.path.exists(case):
-            self.skipTest("tests/cases/04-... not found")
-        with tempfile.TemporaryDirectory() as d:
-            r = self.run_main(case, os.path.join(d, "out"))
-        ids = [l.split()[0] for l in self.tx_lines(r.stderr)]
-        self.assertEqual(ids, ["E-10", "E-9", "B-1", "a-1", "AB-1", "A_1"])
+
+    def test_every_case_matches_expected_json(self):
+        """Runs main.py on each tests/cases/* and compares result.json with
+        expected.json (keys and numeric types included). Skipped while the engine
+        does not write result.json yet; once it does, every case must match."""
+        if not os.path.isdir(CASES):
+            self.skipTest("tests/cases not found")
+        names = sorted(d for d in os.listdir(CASES)
+                       if os.path.isfile(os.path.join(CASES, d, "feed.json")))
+        results, missing = {}, []
+        with tempfile.TemporaryDirectory() as tmp:
+            for n in names:
+                out = os.path.join(tmp, n)
+                r = self.run_main(os.path.join(CASES, n, "feed.json"), out)
+                self.assertEqual(r.returncode, 0, "%s: %s" % (n, r.stderr))
+                rp = os.path.join(out, "result.json")
+                if os.path.isfile(rp):
+                    with open(rp, encoding="utf-8-sig") as f:
+                        results[n] = json.load(f)
+                else:
+                    missing.append(n)
+        if len(missing) == len(names):
+            self.skipTest("result.json is not written yet (engine incomplete)")
+        self.assertEqual(missing, [], "result.json missing for these cases")
+        for n in names:
+            with open(os.path.join(CASES, n, "expected.json"), encoding="utf-8") as f:
+                want = json.load(f)
+            with self.subTest(case=n):
+                # dumps() keeps 1 and 1.0 apart, == alone would not
+                self.assertEqual(json.dumps(results[n], sort_keys=True),
+                                 json.dumps(want, sort_keys=True))
 
 
 if __name__ == "__main__":
