@@ -1,0 +1,64 @@
+{
+  "accounts": [
+    {
+      "accountId": "A-1",
+      "openingBalance": 1000000,
+      "balance": 600000,
+      "feesPaid": 0
+    }
+  ],
+  "fees": {
+    "collected": 0
+  },
+  "applied": [
+    {
+      "txId": "T-1",
+      "type": "purchase",
+      "amount": 200000,
+      "fee": 0
+    },
+    {
+      "txId": "T-2",
+      "type": "refund",
+      "amount": 200000,
+      "fee": 0
+    },
+    {
+      "txId": "T-3",
+      "type": "purchase",
+      "amount": 200000,
+      "fee": 0
+    },
+    {
+      "txId": "T-5",
+      "type": "purchase",
+      "amount": 100000,
+      "fee": 0
+    },
+    {
+      "txId": "T-7",
+      "type": "purchase",
+      "amount": 100000,
+      "fee": 0
+    }
+  ],
+  "rejected": [
+    {
+      "txId": "T-4",
+      "reason": "out_of_window"
+    },
+    {
+      "txId": "T-6",
+      "reason": "refund_exceeds"
+    },
+    {
+      "txId": "T-8",
+      "reason": "out_of_window"
+    }
+  ],
+  "totals": {
+    "topup": 0,
+    "purchase": 600000,
+    "refund": 200000
+  }
+}

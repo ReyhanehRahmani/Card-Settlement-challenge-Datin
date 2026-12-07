@@ -111,6 +111,7 @@ def settle(feed):
     """
     fee_bps = feed["feeBps"]
     fee_rounding = feed["feeRounding"]
+    refund_window_days = feed.get("refundWindowDays")  # phase 2; None = no deadline
 
     opening = {a["accountId"]: a["openingBalance"] for a in feed["accounts"]}
     balances = dict(opening)
@@ -161,7 +162,11 @@ def settle(feed):
             if orig is None or orig["account"] != acct:
                 reject(tx, "unknown_original")
                 continue
-            # PHASE 2 (refundWindowDays) goes here: out_of_window, before refund_exceeds
+            # Phase 2: a refund deadline, in whole seconds, calendar-agnostic.
+            if (refund_window_days is not None
+                    and instant - orig["at"] > refund_window_days * 86400):
+                reject(tx, "out_of_window")
+                continue
             if amount > orig["amount"] - orig["refunded"]:
                 reject(tx, "refund_exceeds")         # the whole refund is rejected
                 continue

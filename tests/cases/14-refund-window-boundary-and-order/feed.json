@@ -1,0 +1,18 @@
+{
+  "feeBps": 0,
+  "feeRounding": 1,
+  "refundWindowDays": 30,
+  "accounts": [
+    { "accountId": "A-1", "openingBalance": 1000000 }
+  ],
+  "txs": [
+    { "txId": "T-1", "type": "purchase", "accountId": "A-1", "amount": 200000, "at": "2026-01-01T00:00:00Z" },
+    { "txId": "T-2", "type": "refund", "accountId": "A-1", "amount": 200000, "originalTxId": "T-1", "at": "2026-01-31T00:00:00Z" },
+    { "txId": "T-3", "type": "purchase", "accountId": "A-1", "amount": 200000, "at": "2026-02-01T00:00:00Z" },
+    { "txId": "T-4", "type": "refund", "accountId": "A-1", "amount": 200000, "originalTxId": "T-3", "at": "2026-03-03T00:00:01Z" },
+    { "txId": "T-5", "type": "purchase", "accountId": "A-1", "amount": 100000, "at": "2026-03-10T00:00:00Z" },
+    { "txId": "T-6", "type": "refund", "accountId": "A-1", "amount": 150000, "originalTxId": "T-5", "at": "2026-03-10T00:00:01Z" },
+    { "txId": "T-7", "type": "purchase", "accountId": "A-1", "amount": 100000, "at": "2026-04-01T00:00:00Z" },
+    { "txId": "T-8", "type": "refund", "accountId": "A-1", "amount": 150000, "originalTxId": "T-7", "at": "2026-05-02T00:00:01Z" }
+  ]
+}
